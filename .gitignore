@@ -1,0 +1,15 @@
+# Local build outputs
+/builds/
+
+# Environment files
+.env
+.env.*
+!.env.example
+/flipeee/.env
+/flipeee/.env.*
+!/flipeee/.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

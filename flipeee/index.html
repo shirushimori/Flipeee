@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D1515" />
+    <title>Flipeee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- ============ ホーム ============ -->
+      <section id="view-home" class="screen screen-home active" data-screen="home">
+        <div class="home-brand" aria-hidden="true">
+          <span class="brand-mark"></span>
+          <span class="brand-name">flipeee</span>
+        </div>
+
+        <div class="floating-toolbar home-toolbar" role="toolbar" aria-label="Clock actions">
+          <button class="icon-btn" data-toolbar="menu" aria-label="More"><span data-icon="more_vert"></span></button>
+          <button class="icon-btn" data-toolbar="pip" aria-label="Picture in picture"><span data-icon="float_landscape_2"></span></button>
+          <span class="toolbar-spacer" aria-hidden="true"></span>
+          <button class="icon-btn desktop-only" data-toolbar="minimize" aria-label="Minimize"><span data-icon="remove"></span></button>
+          <button class="icon-btn" data-toolbar="fullscreen" aria-label="Fullscreen"><span data-icon="fullscreen"></span></button>
+          <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+
+        <div class="clock-stage">
+          <div class="clock-stack">
+            <div class="clock-row" id="clock-row">
+              <div class="flip-card" data-unit="hours" aria-hidden="true">
+                <div class="half top static"><span class="num">00</span></div>
+                <div class="half bottom static"><span class="num">00</span></div>
+              </div>
+              <div class="flip-card" data-unit="minutes" aria-hidden="true">
+                <div class="half top static"><span class="num">00</span></div>
+                <div class="half bottom static"><span class="num">00</span></div>
+              </div>
+              <div class="flip-card seconds-card" data-unit="seconds" aria-hidden="true">
+                <div class="half top static"><span class="num">00</span></div>
+                <div class="half bottom static"><span class="num">00</span></div>
+              </div>
+            </div>
+            <div class="clock-meta">
+              <span class="clock-period hidden" data-clock-period>AM</span>
+              <span class="clock-date" data-clock-date></span>
+            </div>
+            <div class="clock-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PiP ============ -->
+      <section id="view-pip" class="screen screen-pip" data-screen="pip">
+        <div class="pip-panel" id="pip-panel">
+          <div class="pip-topbar">
+            <button class="icon-btn tonal" id="pip-drag" aria-label="Drag window"><span data-icon="drag_indicator"></span></button>
+            <div class="floating-toolbar pip-toolbar" role="toolbar" aria-label="Pip actions">
+              <button class="icon-btn" data-toolbar="pip-exit" aria-label="Exit picture in picture"><span data-icon="pip_exit"></span></button>
+              <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+            </div>
+          </div>
+          <div class="clock-stage pip-stage">
+            <div class="clock-stack">
+              <div class="clock-row">
+                <div class="flip-card" data-unit="hours" aria-hidden="true">
+                  <div class="half top static"><span class="num">00</span></div>
+                  <div class="half bottom static"><span class="num">00</span></div>
+                </div>
+                <div class="flip-card" data-unit="minutes" aria-hidden="true">
+                  <div class="half top static"><span class="num">00</span></div>
+                  <div class="half bottom static"><span class="num">00</span></div>
+                </div>
+                <div class="flip-card seconds-card" data-unit="seconds" aria-hidden="true">
+                  <div class="half top static"><span class="num">00</span></div>
+                  <div class="half bottom static"><span class="num">00</span></div>
+                </div>
+              </div>
+              <div class="clock-meta pip-meta">
+                <span class="clock-period hidden" data-clock-period>AM</span>
+              </div>
+              <div class="clock-divider" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 設定 ============ -->
+      <section id="view-settings" class="screen screen-page" data-screen="settings">
+        <header class="page-header">
+          <button class="icon-btn tonal" data-back aria-label="Back"><span data-icon="arrow_back"></span></button>
+          <div class="app-bar">
+            <span class="app-bar-icon" data-icon="settings"></span>
+            <h1 class="title-large" data-i18n="settings">Settings</h1>
+          </div>
+          <div class="floating-toolbar" role="toolbar">
+            <button class="icon-btn desktop-only" data-toolbar="minimize" aria-label="Minimize"><span data-icon="remove"></span></button>
+            <button class="icon-btn" data-toolbar="fullscreen" aria-label="Fullscreen"><span data-icon="fullscreen"></span></button>
+            <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+          </div>
+        </header>
+
+        <div class="page-content settings-content">
+          <section class="settings-group">
+            <h2 class="section-label" data-i18n="account">Account</h2>
+            <div class="account-row surface-low">
+              <div class="account-avatar"><span data-icon="person"></span></div>
+              <div class="account-text">
+                <div class="title-medium" id="account-name">Not signed in</div>
+                <div class="body-medium muted" id="account-sub">Your data stays on this device.</div>
+              </div>
+              <button class="filled-button account-action" id="btn-account">
+                <span data-icon="login"></span><span id="account-action-label">Login</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h2 class="section-label" data-i18n="clockSection">Clock</h2>
+            <div class="group-card">
+              <label class="toggle-row" for="setting-seconds">
+                <span class="toggle-label" data-i18n="showSeconds">Show Second Flip</span>
+                <input id="setting-seconds" type="checkbox" class="switch-input" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="toggle-row" for="setting-24h">
+                <span class="toggle-label" data-i18n="use24Hour">24-Hour Time</span>
+                <input id="setting-24h" type="checkbox" class="switch-input" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="toggle-row" for="setting-date">
+                <span class="toggle-label" data-i18n="showDate">Show Date</span>
+                <input id="setting-date" type="checkbox" class="switch-input" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h2 class="section-label" data-i18n="appearanceSection">Appearance</h2>
+            <div class="group-card">
+              <label class="toggle-row" for="setting-dark">
+                <span class="toggle-label" data-i18n="darkTheme">Dark Theme</span>
+                <input id="setting-dark" type="checkbox" class="switch-input" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h2 class="section-label" data-i18n="languageSection">Language</h2>
+            <div class="group-card">
+              <label class="toggle-row" for="setting-japanese">
+                <span class="toggle-label" data-i18n="japanese">日本語</span>
+                <input id="setting-japanese" type="checkbox" class="switch-input" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <div class="sync-row">
+            <span class="body-medium muted" id="sync-status">Local only</span>
+            <button class="tonal-button small" id="btn-sync"><span data-icon="cloud_sync"></span><span data-i18n="sync">Sync</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ログイン ============ -->
+      <section id="view-login" class="screen screen-page" data-screen="login">
+        <header class="page-header">
+          <button class="icon-btn tonal" data-back aria-label="Back"><span data-icon="arrow_back"></span></button>
+          <div class="app-bar">
+            <h1 class="title-large" data-i18n="login">Login</h1>
+          </div>
+          <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+        </header>
+        <div class="login-body">
+          <div class="login-card surface-container">
+            <div class="login-mark" data-icon="cloud_sync"></div>
+            <h2 class="headline-small" data-i18n="loginTitle">Focus, in sync</h2>
+            <p class="body-large muted login-copy" data-i18n="loginCopy">
+              Sign in with Clerk to keep your settings and focus sessions in sync across devices.
+            </p>
+            <div class="wavy-wrap hidden" id="login-loading">
+              <svg class="wavy-spinner" viewBox="0 0 50 50" aria-label="Loading">
+                <path
+                  d="M25 5c4 3 7 3 11 1 4 3 7 8 6 13 4 4 3 10-1 13 1 5-3 10-8 10-2 5-8 6-12 3-5 2-11-1-12-6-5-1-8-6-6-11-3-4-2-10 2-13-1-5 4-9 9-9 2-4 8-5 11-1z"
+                  fill="none"
+                  stroke="var(--primary)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div id="clerk-mount" class="clerk-mount"></div>
+            <p class="body-medium muted login-hint" id="login-hint" data-i18n="loginNote">
+              Your data stays local until you sign in.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ダッシュボード ============ -->
+      <section id="view-dashboard" class="screen screen-page" data-screen="dashboard">
+        <header class="page-header">
+          <button class="icon-btn tonal" data-back aria-label="Back"><span data-icon="arrow_back"></span></button>
+          <div class="app-bar">
+            <button class="icon-btn small" id="btn-dashboard-add" aria-label="Start focus"><span data-icon="dashboard_add"></span></button>
+            <h1 class="title-large" data-i18n="dashboard">Dashboard</h1>
+          </div>
+          <div class="floating-toolbar" role="toolbar">
+            <button class="icon-btn desktop-only" data-toolbar="minimize" aria-label="Minimize"><span data-icon="remove"></span></button>
+            <button class="icon-btn" data-toolbar="fullscreen" aria-label="Fullscreen"><span data-icon="fullscreen"></span></button>
+            <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+          </div>
+        </header>
+
+        <div class="page-content dashboard-content">
+          <div id="dashboard-loading" class="loading-wrap contained">
+            <div class="loading-shape" aria-label="Loading"></div>
+          </div>
+
+          <div id="dashboard-content" class="dashboard-grid hidden">
+            <div class="focus-card surface-container">
+              <div class="label-large muted" data-i18n="focus">Focus</div>
+              <div id="focus-display" class="focus-display">25:00</div>
+              <div class="progress-track"><div id="focus-progress-bar" class="progress-bar"></div></div>
+              <div class="row gap-8 wrap">
+                <button id="btn-focus-start" class="filled-button"><span data-icon="play_arrow"></span><span data-i18n="start">Start</span></button>
+                <button id="btn-focus-pause" class="tonal-button" disabled><span data-icon="pause"></span><span data-i18n="pause">Pause</span></button>
+                <button id="btn-focus-stop" class="outlined-button" disabled><span data-icon="stop"></span><span data-i18n="stop">Stop</span></button>
+              </div>
+              <div class="row gap-8 duration-row">
+                <label class="body-medium muted" for="focus-minutes" data-i18n="minutes">Minutes</label>
+                <input id="focus-minutes" class="text-field" type="number" min="1" max="180" value="25" />
+              </div>
+            </div>
+
+            <div class="dash-side">
+              <div class="stat-card surface-container">
+                <div class="stat-head">
+                  <span class="stat-icon" data-icon="calendar"></span>
+                  <span class="label-medium muted" data-i18n="today">Today</span>
+                </div>
+                <div id="dash-today" class="headline-medium">0 min</div>
+                <div id="dash-today-count" class="body-medium muted">0 sessions</div>
+              </div>
+              <div class="stat-card surface-container">
+                <div class="stat-head">
+                  <span class="stat-icon" data-icon="check"></span>
+                  <span class="label-medium muted" data-i18n="completed">Completed</span>
+                </div>
+                <div id="dash-completed" class="headline-medium">0</div>
+                <div class="body-medium muted" data-i18n="allTime">all time</div>
+              </div>
+            </div>
+
+            <div class="list-card surface-container-low">
+              <div class="list-header">
+                <h2 class="title-medium" data-i18n="recent">Recent sessions</h2>
+              </div>
+              <div id="dashboard-sessions" class="session-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 統計 ============ -->
+      <section id="view-stats" class="screen screen-page" data-screen="stats">
+        <header class="page-header">
+          <button class="icon-btn tonal" data-back aria-label="Back"><span data-icon="arrow_back"></span></button>
+          <div class="app-bar">
+            <span class="app-bar-icon" data-icon="leaderboard"></span>
+            <h1 class="title-large" data-i18n="stats">Stats</h1>
+          </div>
+          <div class="floating-toolbar" role="toolbar">
+            <button class="icon-btn desktop-only" data-toolbar="minimize" aria-label="Minimize"><span data-icon="remove"></span></button>
+            <button class="icon-btn" data-toolbar="fullscreen" aria-label="Fullscreen"><span data-icon="fullscreen"></span></button>
+            <button class="icon-btn desktop-only" data-toolbar="close" aria-label="Close"><span data-icon="close"></span></button>
+          </div>
+        </header>
+
+        <div class="page-content stats-content">
+          <div id="stats-loading" class="loading-wrap">
+            <div class="loading-shape" aria-label="Loading"></div>
+          </div>
+
+          <div id="stats-content" class="stats-grid hidden">
+            <div class="stats-cards">
+              <div class="stat-card surface-container">
+                <div class="stat-head">
+                  <span class="stat-icon" data-icon="calendar"></span>
+                  <span class="label-medium muted" data-i18n="today">Today</span>
+                </div>
+                <div id="stat-today" class="headline-medium">0 min</div>
+                <div id="stat-today-count" class="body-medium muted">0 sessions</div>
+              </div>
+              <div class="stat-card surface-container">
+                <div class="stat-head">
+                  <span class="stat-icon" data-icon="timer"></span>
+                  <span class="label-medium muted" data-i18n="thisWeek">This Week</span>
+                </div>
+                <div id="stat-week" class="headline-medium">0 min</div>
+                <div id="stat-week-count" class="body-medium muted">0 sessions</div>
+              </div>
+              <div class="stat-card surface-container">
+                <div class="stat-head">
+                  <span class="stat-icon" data-icon="leaderboard"></span>
+                  <span class="label-medium muted" data-i18n="thisMonth">This Month</span>
+                </div>
+                <div id="stat-month" class="headline-medium">0 min</div>
+                <div id="stat-month-count" class="body-medium muted">0 sessions</div>
+              </div>
+            </div>
+
+            <div class="list-card surface-container-low">
+              <div class="list-header">
+                <h2 class="title-medium" data-i18n="history">History</h2>
+              </div>
+              <div id="session-list" class="session-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- バブルメニュー -->
+      <div id="bubble-menu" class="bubble-menu hidden" role="menu">
+        <button class="bubble-item" data-menu="dashboard" role="menuitem"><span data-icon="dashboard"></span><span data-i18n="dashboard">Dashboard</span></button>
+        <button class="bubble-item" data-menu="stats" role="menuitem"><span data-icon="leaderboard"></span><span data-i18n="stats">Stats</span></button>
+        <button class="bubble-item" data-menu="settings" role="menuitem"><span data-icon="settings"></span><span data-i18n="settings">Settings</span></button>
+      </div>
+
+      <!-- 削除確認 -->
+      <div id="confirm-dialog" class="dialog-scrim hidden" role="dialog" aria-modal="true">
+        <div class="dialog surface-container-high">
+          <h2 class="title-large" id="confirm-title">Delete session?</h2>
+          <p class="body-medium muted" id="confirm-text">This cannot be undone.</p>
+          <div class="dialog-actions">
+            <button class="tonal-button" id="confirm-cancel">Cancel</button>
+            <button class="filled-button" id="confirm-ok">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="snackbar hidden" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
